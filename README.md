@@ -274,7 +274,7 @@ The widening gap between rising training accuracy (0.815 → 0.957) and falling 
 ### 3. Validated Structured Extraction (`outputs/ticket_extractions.jsonl`)
 
 - **Pydantic demonstrations:** `urgency="3"` coerced to `int(3)`; `urgency=9` raised `ValidationError` on `('urgency',)` (`less_than_equal`); `category="refund"` raised `ValidationError` on `('category',)` (`literal_error`).
-- **150-ticket run:** **118** valid on 1st attempt, **28** valid after 1 retry, **4** `manual_review` (the four `...` tickets); **32** total first-attempt failures (16 invalid JSON, 16 schema violations); **23** rate limits recovered. Among the 146 valid records, **31** have `wants_refund=True` and **75** have `subscriber_id=null`.
+- **150-ticket run:** **118** valid on 1st attempt, **28** valid after 1 retry, **4** `manual_review` (`T0018`, `T0059`, `T0104`, and `T0141`); **32** total first-attempt failures (16 invalid JSON, 16 schema violations); **23** rate limits recovered. Among the 146 valid records, **31** have `wants_refund=True` and **75** have `subscriber_id=null`.
 - In production, `manual_review` tickets are routed to a human triage queue with the raw text and validation logs attached so no customer request is silently dropped.
 
 ### 4. Retrieval-Augmented Policy Assistant (`outputs/rag_eval.csv`)
